@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation Benchmarks &bull; IP-SHAKTI{% endblock %}
+
+{% block content %}
+<div class="eval-layout" style="padding: 2.5rem 1.5rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1.25rem;">
+      <div>
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">04 // LIVE BENCHMARK RUNNER</span>
+        <h2 style="font-size: var(--text-lg); margin-top: 0.25rem;">Evaluation Suite &amp; Grounding Metrics</h2>
+        <p style="font-size: var(--text-sm); color: var(--text-muted); max-width: 700px; margin-bottom: 0;">
+          Live results computed across {{ results.total_evaluated }} questions in <code>data/eval_questions.json</code> ({{ results.in_scope_count }} National/International + {{ results.out_of_scope_count }} out-of-scope traps).
+        </p>
+      </div>
+      <a href="/evaluate/?refresh=1" class="btn-secondary" style="font-size: var(--text-xs); padding: 0.55rem 1rem;">Re-run Benchmark &orarr;</a>
+    </div>
+
+    <!-- Live Summary Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+      <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">HIT-RATE @ K=6</span>
+        <div style="font-family: var(--font-display); font-size: 2.5rem; color: var(--ink); margin: 0.35rem 0;">{{ results.hit_rate_at_k }}%</div>
+        <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0;">Target statute in top-6 retrieved chunks.</p>
+      </div>
+      <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">CITATION ACCURACY</span>
+        <div style="font-family: var(--font-display); font-size: 2.5rem; color: var(--ink); margin: 0.35rem 0;">{{ results.citation_accuracy }}%</div>
+        <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0;">Expected section/document cited accurately.</p>
+      </div>
+      <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">OUT-OF-SCOPE ABSTENTION</span>
+        <div style="font-family: var(--font-display); font-size: 2.5rem; color: var(--ink); margin: 0.35rem 0;">{{ results.abstention_rate }}%</div>
+        <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0;">Zero hallucination on non-Ayush traps.</p>
+      </div>
+      <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">TOTAL QUESTIONS</span>
+        <div style="font-family: var(--font-display); font-size: 2.5rem; color: var(--ink); margin: 0.35rem 0;">{{ results.total_evaluated }}</div>
+        <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0;">National + International + Abstention.</p>
+      </div>
+    </div>
+
+    <!-- Live Evaluation Table -->
+    <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+        <h3 style="font-size: var(--text-md);">Benchmark Breakdown</h3>
+        <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">DATASET: data/eval_questions.json</span>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm);">
+          <thead>
+            <tr style="background: var(--surface-subtle); border-bottom: 1px solid var(--border-light); font-family: var(--font-mono); font-size: var(--text-xs);">
+              <th style="padding: 0.75rem;">ID</th>
+              <th style="padding: 0.75rem;">Scope</th>
+              <th style="padding: 0.75rem;">Question</th>
+              <th style="padding: 0.75rem;">Category</th>
+              <th style="padding: 0.75rem;">Expected Citation</th>
+              <th style="padding: 0.75rem;">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in results.details %}
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 0.75rem; font-size: var(--text-xs);">{{ row.id }}</td>
+              <td class="mono" style="padding: 0.85rem 0.75rem; font-size: var(--text-xs);">{{ row.jurisdiction }}</td>
+              <td style="padding: 0.85rem 0.75rem;">{{ row.question }}</td>
+              <td class="mono" style="padding: 0.85rem 0.75rem; font-size: var(--text-xs); color: var(--accent-green-dark);">{{ row.assumed_category }}</td>
+              <td class="mono" style="padding: 0.85rem 0.75rem; font-size: var(--text-xs); color: var(--text-muted);">{{ row.expected_citation }}</td>
+              <td style="padding: 0.85rem 0.75rem;">
+                {% if row.passed %}
+                  <span class="badge-confidence high">{{ row.status_label }}</span>
+                {% else %}
+                  <span class="badge-confidence low">{{ row.status_label }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

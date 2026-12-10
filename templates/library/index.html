@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Statute Library &bull; IP-SHAKTI{% endblock %}
+
+{% block content %}
+<div class="library-layout" style="padding: 2.5rem 1.5rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1.25rem;">
+      <div>
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">03 // LIVE SQLITE CORPUS</span>
+        <h2 style="font-size: var(--text-lg); margin-top: 0.25rem;">Ingested National &amp; International Statutes</h2>
+        <p style="font-size: var(--text-sm); color: var(--text-muted); max-width: 700px; margin-bottom: 0;">
+          Hover or focus any statute row to expand its ingested statutory excerpt and effective dates.
+        </p>
+      </div>
+      <div class="mono" style="font-size: var(--text-xs); color: var(--ink);">
+        {{ national_count }} NATIONAL (IN) &bull; {{ intl_count }} INTERNATIONAL (INTL)
+      </div>
+    </div>
+
+    <!-- Horizontal Timeline by Effective Date -->
+    <div style="margin-bottom: 3rem;">
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; display: block; margin-bottom: 0.9rem;">EFFECTIVE-DATE TIMELINE (HORIZONTAL SCROLL)</span>
+      <div class="horizontal-scroll-track">
+        {% for doc in documents %}
+        <div class="horizontal-card" style="flex: 0 0 250px; border-left: 3px solid var(--accent-green);">
+          <div>
+            <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">{{ doc.effective_from|date:"Y" }} // {{ doc.jurisdiction }}</span>
+            <h4 style="font-size: var(--text-base); margin: 0.35rem 0;">{{ doc.title }}</h4>
+          </div>
+          <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">{{ doc.chunks.count }} chunks &bull; {{ doc.regime }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Live DB Catalog -->
+    <div>
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; display: block; margin-bottom: 1rem;">INGESTED DOCUMENTS (HOVER OR CLICK TO EXPAND EXCERPT)</span>
+      <div id="statuteList" style="display: flex; flex-direction: column; gap: 0.9rem;">
+        {% for doc in documents %}
+        <div class="statute-row" tabindex="0">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">
+                {{ doc.jurisdiction }} // {{ doc.regime }} &bull; {{ doc.chunks.count }} CHUNKS
+              </span>
+              <h3 style="font-size: var(--text-md); margin-top: 0.2rem;">{{ doc.title }}</h3>
+            </div>
+            <div style="display: flex; gap: 0.85rem; align-items: center;">
+              <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">
+                FROM {{ doc.effective_from }} {% if doc.effective_to %}TO {{ doc.effective_to }}{% else %}(ACTIVE){% endif %}
+              </span>
+              <a href="/ask/?q={{ doc.title|urlencode }}" class="btn-secondary" style="font-size: var(--text-xs); padding: 0.4rem 0.85rem;">Query &rarr;</a>
+            </div>
+          </div>
+          {% with first_chunk=doc.chunks.all.0 %}
+          {% if first_chunk %}
+          <div class="hover-snippet">
+            <strong>{{ first_chunk.section_ref }} (p.{{ first_chunk.page }}):</strong> {{ first_chunk.text }}
+          </div>
+          {% endif %}
+          {% endwith %}
+        </div>
+        {% empty %}
+        <div style="border: 1px solid var(--border-light); padding: 2rem;">
+          No documents ingested yet. Run <code>python manage.py ingest_pdfs</code>.
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/hover_reveal.js"></script>
+{% endblock %}

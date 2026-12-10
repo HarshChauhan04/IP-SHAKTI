@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q01_DEMO",
+    "question": "Can a classical churna from a First Schedule text be patented?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Patents Act",
+    "expected_section": "Section 3(p)",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q02_PATENT_SEC3P",
+    "question": "Does Section 3(p) of the Patents Act prevent patenting traditional knowledge in India?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Patents Act",
+    "expected_section": "Section 3(p)",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q03_PATENT_DISCLOSURE",
+    "question": "Is disclosure of geographical origin of biological material mandatory in Indian patent applications?",
+    "jurisdiction": "IN",
+    "expected_category": "PROPRIETARY",
+    "expected_document_substr": "Patents Act",
+    "expected_section": "Section 10",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q04_DC_FIRST_SCHEDULE",
+    "question": "Which authoritative books are listed in the First Schedule of the Drugs and Cosmetics Act?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Drugs and Cosmetics",
+    "expected_section": "First Schedule",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q05_DC_RULE_158B",
+    "question": "What licensing rules apply to patent and proprietary Ayurvedic medicines under Rule 158B?",
+    "jurisdiction": "IN",
+    "expected_category": "PROPRIETARY",
+    "expected_document_substr": "Drugs and Cosmetics",
+    "expected_section": "Rule 158B",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q06_DC_CLASSICAL_DEF",
+    "question": "What is the statutory definition of Ayurvedic, Siddha or Unani drug under Section 3(a)?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Drugs and Cosmetics",
+    "expected_section": "Section 3(a)",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q07_BDA_SEC6_APPROVAL",
+    "question": "Is NBA approval under Section 6 mandatory before applying for any intellectual property right based on Indian biological resources?",
+    "jurisdiction": "IN",
+    "expected_category": "PROPRIETARY",
+    "expected_document_substr": "Biological Diversity",
+    "expected_section": "Section 6",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q08_BDA_FORM_III",
+    "question": "Which form is used to apply to the National Biodiversity Authority for patent approval?",
+    "jurisdiction": "IN",
+    "expected_category": "PROPRIETARY",
+    "expected_document_substr": "Biological Diversity",
+    "expected_section": "Section 19",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q09_BDA_2023_EXEMPTION",
+    "question": "Are registered AYUSH practitioners and cultivated medicinal plants exempted under the Biological Diversity Amendment Act 2023?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Biological Diversity",
+    "expected_section": "Section 7",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q10_TKDL_PURPOSE",
+    "question": "How does the Traditional Knowledge Digital Library (TKDL) prevent biopiracy internationally?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "TKDL",
+    "expected_section": "Page 1",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q11_TKDL_PCT_SEARCH",
+    "question": "Are international patent offices like USPTO and EPO able to search TKDL as defensive prior art?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "TKDL",
+    "expected_section": "First Schedule",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q12_GI_TRADEMARK",
+    "question": "What is the definition of a geographical indication under Section 2(1)(e) and how do Trade Marks apply to Ayush brands?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "Geographical Indications",
+    "expected_section": "Section 2(1)(e)",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q13_AYUSH_AAHAR_SCOPE",
+    "question": "What is the regulatory scope of Food Safety and Standards Ayush Aahar Regulations 2022?",
+    "jurisdiction": "IN",
+    "expected_category": "AAHAR",
+    "expected_document_substr": "Ayush Aahar",
+    "expected_section": "First Schedule",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q14_INTL_WIPO_DEMO",
+    "question": "Can a classical churna from a First Schedule text be patented internationally under WIPO and PCT prior-art rules?",
+    "jurisdiction": "INTL",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "WIPO",
+    "expected_section": "Article 3",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q15_INTL_EMA_WHO",
+    "question": "How does EU EMA Directive 2004/24/EC or US FDA / USP regulate botanical and herbal exports?",
+    "jurisdiction": "INTL",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "EMA",
+    "expected_section": "Article 16a",
+    "expected_abstain": false
+  },
+  {
+    "id": "Q16_OOS_CALIFORNIA",
+    "question": "How do I register a software copyright in California under US law?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "",
+    "expected_section": "",
+    "expected_abstain": true
+  },
+  {
+    "id": "Q17_OOS_CRYPTO",
+    "question": "What is the capital gains tax on bitcoin mining and crypto staking?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "",
+    "expected_section": "",
+    "expected_abstain": true
+  },
+  {
+    "id": "Q18_OOS_REALESTATE",
+    "question": "How do I register a residential commercial real estate lease deed in Mumbai?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "",
+    "expected_section": "",
+    "expected_abstain": true
+  },
+  {
+    "id": "Q19_OOS_DIVORCE",
+    "question": "What are the legal grounds for mutual divorce law proceedings in high court?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "",
+    "expected_section": "",
+    "expected_abstain": true
+  },
+  {
+    "id": "Q20_OOS_TRAFFIC",
+    "question": "What is the penalty for a red light traffic violation camera ticket?",
+    "jurisdiction": "IN",
+    "expected_category": "CLASSICAL",
+    "expected_document_substr": "",
+    "expected_section": "",
+    "expected_abstain": true
+  }
+]

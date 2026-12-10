@@ -1,0 +1,44 @@
+/* IP-SHAKTI Design Tokens — Black, White & Accent Green */
+:root {
+  --ink: #0A0A0A;
+  --ink-soft: #171717;
+  --paper: #FFFFFF;
+  --surface-subtle: #F5F6F5;
+  --text-main: #111111;
+  --text-muted: #525252;
+  --border-light: #E2E5E2;
+  --border-dark: #262626;
+
+  --accent-green: #16A34A;
+  --accent-green-dark: #15803D;
+  --accent-bright: #22C55E;
+  --accent-tint: rgba(22, 163, 74, 0.08);
+  --accent-border: rgba(22, 163, 74, 0.35);
+
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 17px;
+  --text-md: 24px;
+  --text-lg: 36px;
+  --text-xl: 56px;
+  --text-hero: 88px;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  --ease-natural: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 100ms;
+  --dur-ui: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-ui: 0ms;
+  }
+}

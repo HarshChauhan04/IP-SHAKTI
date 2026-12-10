@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Ask Assistant &bull; IP-SHAKTI{% endblock %}
+
+{% block content %}
+<div class="ask-layout" style="padding: 2rem 1.5rem;">
+  <div class="container">
+    <!-- Top Header + Compact Pipeline Status -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1.25rem;">
+      <div>
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">01 // CALM CITATION WORKSPACE</span>
+        <h2 style="font-size: var(--text-lg); margin-top: 0.25rem;">Ayurveda Regulatory &amp; IP Assistant</h2>
+      </div>
+      <button type="button" id="jurisdictionToggleBtn" class="btn-secondary" style="font-size: var(--text-xs); padding: 0.55rem 1rem;" title="Switch between National India statutes and International treaties">
+        SCOPE: <span id="currentJurisdictionText" style="color: var(--accent-green-dark); font-weight: 700;">NATIONAL (INDIA)</span> &rlarr;
+      </button>
+    </div>
+
+    <!-- Compact RAG Status Indicator -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: var(--surface-subtle); border: 1px solid var(--border-light); padding: 0.65rem 1rem; margin-bottom: 1.75rem;">
+      <span class="mono" style="font-size: var(--text-xs); color: var(--text-main);">
+        PIPELINE: <strong>CLASSIFY</strong> &rarr; <strong>ROUTE</strong> &rarr; <strong>NUMPY COSINE SEARCH</strong> &rarr; <strong>CITE [n] / ABSTAIN</strong>
+      </span>
+      <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">
+        Information, not legal advice.
+      </span>
+    </div>
+
+    <!-- Calm Two-Column Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; align-items: start;">
+      <!-- Left Column -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <form id="askForm" style="display: flex; flex-direction: column; gap: 0.6rem;">
+          {% csrf_token %}
+          <label for="questionInput" class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">
+            Ask a patent, regulatory, biodiversity, or export question:
+          </label>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="questionInput" name="q" value="{{ initial_q }}"
+              placeholder="e.g. Can a classical churna from a First Schedule text be patented?"
+              style="flex: 1; min-width: 240px; padding: 0.9rem 1rem; font-family: var(--font-body); font-size: var(--text-base); background: var(--paper); border: 1px solid var(--ink); color: var(--text-main);" required autofocus>
+            <button type="submit" id="submitBtn" class="btn-primary" style="white-space: nowrap;">Analyze -&gt;</button>
+          </div>
+        </form>
+
+        <!-- Sample Quick Queries -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary quick-sample-btn" style="font-size: var(--text-xs); padding: 0.35rem 0.7rem;" data-query="Can a classical churna from a First Schedule text be patented?">Demo: Classical Churna</button>
+          <button type="button" class="btn-secondary quick-sample-btn" style="font-size: var(--text-xs); padding: 0.35rem 0.7rem;" data-query="Is NBA approval under Section 6 mandatory before applying for any intellectual property right based on Indian biological resources?">NBA Form III</button>
+          <button type="button" class="btn-secondary quick-sample-btn" style="font-size: var(--text-xs); padding: 0.35rem 0.7rem;" data-query="What is the regulatory scope of Food Safety and Standards Ayush Aahar Regulations 2022?">Ayush Aahar</button>
+          <button type="button" class="btn-secondary quick-sample-btn" style="font-size: var(--text-xs); padding: 0.35rem 0.7rem;" data-query="How do I register a software copyright in California under US law?">Out-of-Scope Trap</button>
+        </div>
+
+        <!-- Response Container -->
+        <div id="responseContainer" style="display: none; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; background: var(--surface-subtle); padding: 0.75rem 1rem; border: 1px solid var(--border-light); flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">ASSUMED CATEGORY:</span>
+              <span id="responseCategoryBadge" class="badge-category">CLASSICAL</span>
+            </div>
+            <div id="responseConfidenceBadge" class="badge-confidence high">HIGH CONFIDENCE</div>
+          </div>
+
+          <div class="answer-paper" id="answerPaper">
+            <div id="answerText"></div>
+          </div>
+
+          <div id="abstentionNotice" style="display: none; background: var(--surface-subtle); border: 1px solid var(--ink); border-left: 4px solid var(--ink); padding: 1.5rem;">
+            <h4 style="color: var(--ink); margin-bottom: 0.4rem;">Abstention: Insufficient Statutory Grounding</h4>
+            <p style="font-size: var(--text-sm); color: var(--text-main);" id="abstentionReason"></p>
+            <a href="/about/#facilitator" class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">
+              Refer to Ayush Facilitation Cell &rarr;
+            </a>
+          </div>
+
+          <div id="feedbackControls" style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border-light); flex-wrap: wrap; gap: 0.5rem;">
+            <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">Was this retrieval accurate and grounded?</span>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button type="button" class="btn-secondary feedback-btn" data-accurate="true" style="font-size: var(--text-xs); padding: 0.35rem 0.75rem;">Accurate</button>
+              <button type="button" class="btn-secondary feedback-btn" data-accurate="false" style="font-size: var(--text-xs); padding: 0.35rem 0.75rem;">Ungrounded</button>
+              <span id="feedbackStatus" class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Citations & Pointers -->
+      <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div style="background: var(--paper); border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; display: block; margin-bottom: 0.35rem;">RETRIEVED CITATIONS</span>
+          <p style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: 0.9rem;">Click any citation below or [n] chip to read the verbatim SQLite chunk.</p>
+          <div id="citationsList" style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">No query analyzed yet.</span>
+          </div>
+        </div>
+
+        <div id="tkdlBox" style="background: var(--surface-subtle); border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; display: block; margin-bottom: 0.35rem;">TKDL PRIOR-ART POINTER</span>
+          <p id="tkdlText" style="font-size: var(--text-sm); color: var(--text-main); margin-bottom: 0;">
+            First Schedule classical formulations are recorded in TKDL to block third-party patents globally.
+          </p>
+        </div>
+
+        <div id="absBox" style="background: var(--surface-subtle); border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; display: block; margin-bottom: 0.35rem;">NBA FORM III // ABS CHECKLIST</span>
+          <ul id="absList" style="list-style: none; font-size: var(--text-xs); color: var(--text-main); line-height: 1.65;">
+            <li>&bull; Section 6: Prior NBA Form III approval required before IP filing on Indian bio-resources.</li>
+            <li>&bull; 2023 Amendment: Registered AYUSH practitioners and cultivated plants exempt from SBB intimation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/ask.js"></script>
+{% endblock %}

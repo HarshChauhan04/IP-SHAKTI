@@ -1,0 +1,23 @@
+<div id="citationModal" class="citation-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalCitationTitle">
+  <div class="citation-modal-card">
+    <button id="modalCloseBtn" class="modal-close-btn" aria-label="Close citation details">[ ESC &times; ]</button>
+    <div style="padding-right: 4rem;">
+      <span class="citation-meta-item" id="modalCitationRegime">REGIME: STATUTE</span>
+      <h3 id="modalCitationTitle" style="color: var(--ink); font-size: var(--text-md); margin: 0.25rem 0 0.5rem;">Document Title</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted);">
+        <span id="modalCitationSection">SECTION: -</span>
+        <span id="modalCitationPage">PAGE: -</span>
+        <span id="modalCitationDates">EFFECTIVE: -</span>
+      </div>
+    </div>
+
+    <div class="citation-chunk-text" id="modalCitationText"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-light); padding-top: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+      <a id="modalCitationSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: var(--text-xs); padding: 0.5rem 1rem;">
+        View Official Source &nearr;
+      </a>
+      <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">Verified SQLite Chunk</span>
+    </div>
+  </div>
+</div>

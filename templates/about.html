@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}About &amp; Architecture &bull; IP-SHAKTI{% endblock %}
+
+{% block content %}
+<section class="section-dark" style="padding: 3.5rem 1.5rem;">
+  <div class="container">
+    <span class="mono" style="font-size: var(--text-xs); color: var(--accent-bright);">05 // ARCHITECTURE &amp; SOURCES</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 3.25rem); margin: 0.5rem 0 1rem;">About IP-SHAKTI</h1>
+    <p style="color: rgba(255, 255, 255, 0.84); max-width: 760px;">
+      Built for SIH 2026 Problem Statement SIH26045 (Ministry of Ayush), IP-SHAKTI is a source-grounded legal retrieval assistant for Ayurveda startups, researchers, and practitioners.
+    </p>
+  </div>
+</section>
+
+<section class="section-light" style="padding: 3.5rem 1.5rem;">
+  <div class="container" style="display: grid; gap: 3rem;">
+    <!-- RAG Pipeline Explanation -->
+    <div>
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">HYBRID VECTOR RAG</span>
+      <h2 style="font-size: var(--text-lg); margin: 0.35rem 0 1.25rem;">How the Retrieval Engine Works</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
+        <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">STEP 1 // INGESTION</span>
+          <h3 style="font-size: var(--text-md); margin: 0.4rem 0;">PyMuPDF + Section Split</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 0;">
+            PDFs in <code>data/raw_pdfs/</code> are parsed with PyMuPDF, split at statutory boundaries (Section, Rule, Schedule, Article), and encoded into 256-dim L2-normalized n-gram vectors stored in SQLite.
+          </p>
+        </div>
+        <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">STEP 2 // CLASSIFICATION</span>
+          <h3 style="font-size: var(--text-md); margin: 0.4rem 0;">Regime &amp; Date Filtering</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 0;">
+            Queries are mapped to 1 of 6 Ayush categories, routed to relevant acts, filtered by <code>IN</code> vs. <code>INTL</code> jurisdiction, and stripped of expired documents past <code>effective_to</code>.
+          </p>
+        </div>
+        <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">STEP 3 // NUMPY MATRIX</span>
+          <h3 style="font-size: var(--text-md); margin: 0.4rem 0;">Cached Cosine + Boost</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 0;">
+            Cached embeddings are compared via vectorized NumPy matrix dot products plus statutory keyword boosts (e.g. <code>Section 3(p)</code>, <code>TKDL</code>, <code>WIPO</code>) to rank the top-6 chunks.
+          </p>
+        </div>
+        <div style="border: 1px solid var(--border-light); padding: 1.5rem;">
+          <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">STEP 4 // ABSTENTION</span>
+          <h3 style="font-size: var(--text-md); margin: 0.4rem 0;">Threshold &amp; Citations</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-bottom: 0;">
+            If the top score is below <code>0.28</code> or matches an out-of-scope topic, IP-SHAKTI abstains and refers the user to a human facilitator instead of guessing.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verification Sources Summary -->
+    <div>
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">CORPUS INVENTORY ({{ doc_count }} DOCUMENTS // {{ chunk_count }} CHUNKS)</span>
+      <h2 style="font-size: var(--text-lg); margin: 0.35rem 0 1rem;">National &amp; International Verification Sources</h2>
+      <div style="overflow-x: auto; border: 1px solid var(--border-light);">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm);">
+          <thead>
+            <tr style="background: var(--surface-subtle); border-bottom: 1px solid var(--border-light); font-family: var(--font-mono); font-size: var(--text-xs);">
+              <th style="padding: 0.85rem 1rem;">Scope</th>
+              <th style="padding: 0.85rem 1rem;">Source / Statute</th>
+              <th style="padding: 0.85rem 1rem;">Key Provisions Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 1rem; color: var(--accent-green-dark); font-weight: 700;">IN</td>
+              <td style="padding: 0.85rem 1rem;">The Patents Act, 1970 &amp; IP India TK Guidelines</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">Sec 3(c), 3(e), 3(p), Sec 10(4)(d) origin disclosure, Sec 25 opposition</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 1rem; color: var(--accent-green-dark); font-weight: 700;">IN</td>
+              <td style="padding: 0.85rem 1rem;">Drugs &amp; Cosmetics Act, 1940 &amp; Rules, 1945</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">Sec 3(a), 3(h), First Schedule, Rule 158 (Form 24D/25D), Rule 158B, Schedule T</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 1rem; color: var(--accent-green-dark); font-weight: 700;">IN</td>
+              <td style="padding: 0.85rem 1rem;">Biological Diversity Act, 2002 &amp; 2023 Amendment</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">Sec 6/19 NBA Form III approval, Sec 7 practitioner &amp; cultivar exemptions</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 1rem; color: var(--accent-green-dark); font-weight: 700;">IN</td>
+              <td style="padding: 0.85rem 1rem;">TKDL, GI Act 1999, Trade Marks Act 1999 &amp; FSSAI Ayush Aahar</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">Defensive prior art, GI Sec 2(1)(e), Class 5/3 branding, Ayush Aahar 2022</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border-light);">
+              <td class="mono" style="padding: 0.85rem 1rem; font-weight: 700;">INTL</td>
+              <td style="padding: 0.85rem 1rem;">WIPO 2024 Treaty, PCT Rule 34 &amp; CBD Nagoya Protocol</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">Article 3 origin disclosure, PIC &amp; MAT, EPO/USPTO/JPO TKDL prior art</td>
+            </tr>
+            <tr>
+              <td class="mono" style="padding: 0.85rem 1rem; font-weight: 700;">INTL</td>
+              <td style="padding: 0.85rem 1rem;">WHO, EMA Directive 2004/24/EC &amp; US FDA / USP</td>
+              <td style="padding: 0.85rem 1rem; color: var(--text-muted);">EU 30/15-year traditional use registration, DSHEA dietary vs. botanical NDA</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Human Facilitator Escalation Target -->
+    <div id="facilitator" style="border: 1px solid var(--ink); border-left: 4px solid var(--accent-green); padding: 2rem; background: var(--surface-subtle);">
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700;">HUMAN ESCALATION // AYUSH FACILITATION CELL</span>
+      <h3 style="font-size: var(--text-md); margin: 0.4rem 0 0.75rem;">When IP-SHAKTI Abstains</h3>
+      <p style="font-size: var(--text-sm); color: var(--text-main); max-width: 780px;">
+        If your query falls outside indexed statutes or requires case-specific patentability opinions, NBA Form III drafting, or custom clinical trial protocols, consult a registered Patent Agent or Ministry of Ayush IP Facilitation Cell.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="https://ayush.gov.in" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: var(--text-xs); padding: 0.6rem 1.2rem;">Ministry of Ayush Portal &nearr;</a>
+        <a href="https://ipindia.gov.in" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: var(--text-xs); padding: 0.6rem 1.2rem;">IP India Portal &nearr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "components/team_section.html" %}
+{% endblock %}

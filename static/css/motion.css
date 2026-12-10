@@ -1,0 +1,50 @@
+/* IP-SHAKTI Motion Stylesheet — Lightweight GPU-only animations */
+
+/* Kinetic Statute Ribbon & Regime Marquee */
+.kinetic-ribbon {
+  background: var(--accent-green);
+  color: var(--paper);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  overflow: hidden;
+  padding: 0.85rem 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 2rem;
+  padding: 0.85rem 0;
+}
+
+.marquee-content {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2rem;
+  white-space: nowrap;
+  animation: scrollMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scrollMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-content {
+    animation: none !important;
+  }
+
+  .nav-panel {
+    transition: none !important;
+  }
+
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

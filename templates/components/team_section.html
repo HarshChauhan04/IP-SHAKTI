@@ -1,0 +1,29 @@
+{% load static %}
+<section id="team" style="width: 100%; padding: 4.5rem 1.5rem; border-top: 1px solid var(--border-light); background: var(--surface-subtle);">
+  <div class="container">
+    <div style="margin-bottom: 2.25rem;">
+      <span class="mono" style="font-size: var(--text-xs); color: var(--accent-green-dark); font-weight: 700; text-transform: uppercase;">Team // SIH 2026</span>
+      <h2 style="font-size: var(--text-lg); margin-top: 0.35rem;">Project Contributors</h2>
+    </div>
+
+    <div class="team-grid">
+      <!-- Card 1: Anvesha (Strict order: Image -> Name -> Role) -->
+      <article class="team-card">
+        <div class="team-avatar-wrap">
+          <img src="{% static 'images/anvesha.jpg' %}?v=2" alt="Anvesha profile photo" class="team-avatar">
+        </div>
+        <h3 class="team-name">Anvesha</h3>
+        <p class="team-role">Frontend &amp; Data Curation</p>
+      </article>
+
+      <!-- Card 2: Harsh (Strict order: Image -> Name -> Role) -->
+      <article class="team-card">
+        <div class="team-avatar-wrap">
+          <img src="{% static 'images/harsh.jpg' %}?v=2" alt="Harsh, the project contributor for Backend and RAG Systems, posing for a professional portrait" class="team-avatar">
+        </div>
+        <h3 class="team-name">Harsh</h3>
+        <p class="team-role">Backend &amp; RAG Systems</p>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}IP-SHAKTI &bull; Ayush IP & Regulatory Assistant{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/motion.css">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  {% include "components/nav_panel.html" %}
+
+  <div class="site-wrapper">
+    <header class="top-bar">
+      <a href="/" class="brand-link">
+        <span class="brand-title">IP-SHAKTI</span>
+        <span class="brand-subtitle">Ministry of Ayush &bull; SIH 2026</span>
+      </a>
+
+      <nav class="top-nav-links" aria-label="Primary">
+        <a href="/" class="top-nav-link">Home</a>
+        <a href="/ask/" class="top-nav-link">Ask</a>
+        <a href="/classify/" class="top-nav-link">Classify</a>
+        <a href="/library/" class="top-nav-link">Library</a>
+        <a href="/evaluate/" class="top-nav-link">Evaluate</a>
+        <a href="/about/" class="top-nav-link">About</a>
+      </nav>
+
+      <div class="top-bar-actions">
+        <a href="/ask/" class="btn-primary" style="padding: 0.5rem 1rem; font-size: var(--text-xs);">Ask Query +</a>
+        <button id="openNavBtn" class="menu-trigger" aria-haspopup="dialog" aria-controls="navPanel" aria-expanded="false">
+          <span>Menu</span>
+          <span>+</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="site-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include "components/footer.html" %}
+  </div>
+
+  {% include "components/citation_popup.html" %}
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/nav.js"></script>
+  <script src="/static/js/citation_popup.js"></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

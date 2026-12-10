@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}IP-SHAKTI &bull; Ayurveda IP & Regulatory Intelligence{% endblock %}
+
+{% block content %}
+<!-- Dark Contrast Hero -->
+<section class="section-dark" style="padding: 4.5rem 1.5rem 3.5rem;">
+  <div class="container">
+    <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 920px;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span class="badge-confidence high">SIH 2026 // PS SIH26045</span>
+        <span class="mono" style="font-size: var(--text-xs); color: var(--accent-bright);">MINISTRY OF AYUSH &bull; {{ doc_count }} STATUTES / {{ chunk_count }} INDEXED CHUNKS</span>
+      </div>
+
+      <h1 style="line-height: 0.98;">
+        Source-cited IP &amp; regulatory guidance for Ayurveda.
+      </h1>
+
+      <p style="font-size: clamp(1.05rem, 1.8vw, 1.28rem); color: rgba(255, 255, 255, 0.84); max-width: 760px;">
+        IP-SHAKTI prevents biopiracy and ungrounded legal claims. Every response is classified into one of six statutory Ayurveda buckets, matched against SQLite-stored legal embeddings via NumPy cosine similarity, and cited section-by-section—or safely abstained.
+      </p>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+        <a href="/ask/" class="btn-primary">Ask a Legal Question &rarr;</a>
+        <a href="/classify/" class="btn-secondary-dark">Classify Product Regime &rarr;</a>
+        <a href="/about/" class="btn-secondary-dark">How RAG Works &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightweight Kinetic Statute Ribbon (Pure CSS GPU Marquee) -->
+<div class="kinetic-ribbon">
+  <div class="marquee-track" style="padding: 0;">
+    <div class="marquee-content mono" style="font-size: var(--text-sm); font-weight: 700; color: var(--paper);">
+      <span>THE PATENTS ACT 1970 [SEC 3(p)]</span> &bull;
+      <span>DRUGS &amp; COSMETICS ACT 1940 [FIRST SCHEDULE]</span> &bull;
+      <span>BIOLOGICAL DIVERSITY ACT 2002 / 2023 [NBA FORM III]</span> &bull;
+      <span>TKDL PRIOR ART DEFENSE</span> &bull;
+      <span>WIPO 2024 TREATY &amp; NAGOYA PROTOCOL</span> &bull;
+      <span>EMA 2004/24/EC &amp; US FDA / USP</span> &bull;
+      <span>THE PATENTS ACT 1970 [SEC 3(p)]</span> &bull;
+      <span>DRUGS &amp; COSMETICS ACT 1940 [FIRST SCHEDULE]</span> &bull;
+      <span>BIOLOGICAL DIVERSITY ACT 2002 / 2023 [NBA FORM III]</span> &bull;
+      <span>TKDL PRIOR ART DEFENSE</span> &bull;
+    </div>
+  </div>
+</div>
+
+<!-- Directional Regime Marquee -->
+<section style="background: var(--ink-soft); border-bottom: 1px solid var(--border-dark);">
+  <div class="marquee-track">
+    <div class="marquee-content" style="font-family: var(--font-display); font-size: var(--text-md); color: var(--paper);">
+      <span>01. CLASSICAL ASU</span> &bull;
+      <span>02. PROPRIETARY ASU</span> &bull;
+      <span>03. NEW DRUG</span> &bull;
+      <span>04. PHYTOPHARMACEUTICAL</span> &bull;
+      <span>05. AYUSH AAHAR</span> &bull;
+      <span>06. AYURVEDIC COSMETIC</span> &bull;
+      <span>01. CLASSICAL ASU</span> &bull;
+      <span>02. PROPRIETARY ASU</span> &bull;
+      <span>03. NEW DRUG</span> &bull;
+      <span>04. PHYTOPHARMACEUTICAL</span> &bull;
+      <span>05. AYUSH AAHAR</span> &bull;
+      <span>06. AYURVEDIC COSMETIC</span> &bull;
+    </div>
+  </div>
+</section>
+
+<!-- Horizontal Scroll: Step-by-Step RAG Pipeline -->
+<section class="section-light" style="padding: 4.5rem 1.5rem; border-bottom: 1px solid var(--border-light);">
+  <div class="container">
+    <div style="margin-bottom: 2.25rem;">
+      <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase;">Deterministic Pipeline</span>
+      <h2 style="font-size: var(--text-lg); margin-top: 0.35rem;">How IP-SHAKTI processes every query</h2>
+      <p style="font-size: var(--text-base); color: var(--text-muted); max-width: 700px; margin-top: 0.5rem;">
+        Scroll horizontally through the four stages executed on every request—zero free-form LLM guessing.
+      </p>
+    </div>
+
+    <div class="horizontal-scroll-track">
+      <div class="horizontal-card">
+        <div>
+          <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700;">01 // INPUT &amp; SCOPE</span>
+          <h3 style="font-size: var(--text-md); margin: 0.5rem 0;">Query + Jurisdiction</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted);">
+            User enters a question and selects National (India) or International (WIPO/PCT/EMA) scope so domestic and treaty rules never mix.
+          </p>
+        </div>
+        <div class="mono" style="font-size: var(--text-xs); color: var(--ink); border-top: 1px solid var(--border-light); padding-top: 0.75rem;">chat/views.py -> services.py</div>
+      </div>
+
+      <div class="horizontal-card">
+        <div>
+          <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700;">02 // CLASSIFY &amp; ROUTE</span>
+          <h3 style="font-size: var(--text-md); margin: 0.5rem 0;">6-Bucket Regime Gate</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted);">
+            Maps the product to Classical, Proprietary, New Drug, Phytopharmaceutical, Aahar, or Cosmetic, and routes only to valid statutory regimes.
+          </p>
+        </div>
+        <div class="mono" style="font-size: var(--text-xs); color: var(--ink); border-top: 1px solid var(--border-light); padding-top: 0.75rem;">classification/flow.py</div>
+      </div>
+
+      <div class="horizontal-card">
+        <div>
+          <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700;">03 // VECTOR SEARCH</span>
+          <h3 style="font-size: var(--text-md); margin: 0.5rem 0;">Cached NumPy Cosine</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted);">
+            Encodes query into 256-dim n-gram vector, runs matrix dot-product similarity over cached SQLite embeddings + keyword boosts, and skips expired laws.
+          </p>
+        </div>
+        <div class="mono" style="font-size: var(--text-xs); color: var(--ink); border-top: 1px solid var(--border-light); padding-top: 0.75rem;">rag/retriever.py</div>
+      </div>
+
+      <div class="horizontal-card">
+        <div>
+          <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700;">04 // CITE OR ABSTAIN</span>
+          <h3 style="font-size: var(--text-md); margin: 0.5rem 0;">Strict Grounding Gate</h3>
+          <p style="font-size: var(--text-sm); color: var(--text-muted);">
+            Returns [n] section citations with a HIGH/MEDIUM/LOW badge—or refuses below threshold (&lt;0.28) and links to a human Ayush facilitator.
+          </p>
+        </div>
+        <div class="mono" style="font-size: var(--text-xs); color: var(--ink); border-top: 1px solid var(--border-light); padding-top: 0.75rem;">rag/abstention.py &amp; generator.py</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- National & International Verification Sources -->
+<section class="section-light" style="padding: 4.5rem 1.5rem;">
+  <div class="container">
+    <div style="margin-bottom: 2.25rem;">
+      <span class="mono" style="color: var(--accent-green-dark); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase;">Verified SQLite Corpus</span>
+      <h2 style="font-size: var(--text-lg); margin-top: 0.35rem;">National &amp; International Sources Checked</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+      <div style="border: 1px solid var(--border-light); padding: 2rem; background: var(--paper);">
+        <span class="badge-category" style="margin-bottom: 0.75rem;">NATIONAL (INDIA // IN)</span>
+        <h3 style="font-size: var(--text-md); margin-bottom: 0.75rem;">Indian Statutes &amp; TKDL</h3>
+        <ul style="margin-left: 1.2rem; font-size: var(--text-sm); color: var(--text-muted); line-height: 1.75;">
+          <li><strong>The Patents Act, 1970:</strong> Sec 3(c), 3(e), 3(p) traditional knowledge bar, Sec 10(4)(d) origin disclosure &amp; IP India TK Guidelines.</li>
+          <li><strong>Drugs &amp; Cosmetics Act, 1940 &amp; Rules, 1945:</strong> Chapter IVA, First Schedule classical texts, Rule 158 (Form 24D/25D), Rule 158B, Schedule T GMP.</li>
+          <li><strong>Biological Diversity Act, 2002 &amp; 2023 Amendment:</strong> Sec 6/19 NBA Form III approval &amp; Sec 7 AYUSH practitioner exemptions.</li>
+          <li><strong>TKDL, GI Act 1999, Trade Marks Act 1999 &amp; FSSAI Ayush Aahar 2022.</strong></li>
+        </ul>
+      </div>
+
+      <div style="border: 1px solid var(--border-light); padding: 2rem; background: var(--paper);">
+        <span class="badge-category" style="margin-bottom: 0.75rem;">INTERNATIONAL (INTL)</span>
+        <h3 style="font-size: var(--text-md); margin-bottom: 0.75rem;">Global Treaties &amp; Export Pathways</h3>
+        <ul style="margin-left: 1.2rem; font-size: var(--text-sm); color: var(--text-muted); line-height: 1.75;">
+          <li><strong>WIPO 2024 Treaty on Genetic Resources &amp; TK:</strong> Mandatory country-of-origin disclosure in patent filings (Article 3).</li>
+          <li><strong>CBD &amp; Nagoya Protocol:</strong> Cross-border Prior Informed Consent (PIC) &amp; Mutually Agreed Terms (MAT).</li>
+          <li><strong>PCT Rule 34 &amp; EPO/USPTO/JPO Prior Art:</strong> International patent examiners searching TKDL records.</li>
+          <li><strong>WHO Monographs, EMA Directive 2004/24/EC &amp; US FDA / USP Botanical Pathways.</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Demo Question Card -->
+    <div class="section-dark" style="padding: 2.5rem; border: 1px solid var(--accent-green);">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <span class="mono" style="color: var(--accent-bright); font-size: var(--text-xs);">DEMO VERIFICATION QUERY</span>
+        <span class="badge-confidence high">GROUNDED // SEC 3(p) + TKDL</span>
+      </div>
+      <h3 style="font-size: var(--text-lg); margin-bottom: 0.75rem;">
+        &ldquo;Can a classical churna from a First Schedule text be patented?&rdquo;
+      </h3>
+      <p style="font-size: var(--text-sm); color: rgba(255, 255, 255, 0.8); max-width: 820px;">
+        National mode classifies as <strong>CLASSICAL</strong>, cites <strong>Patents Act Section 3(p)</strong>, names <strong>TKDL</strong> defensive protection, and cites <strong>Rule 158</strong>. Switching to International mode routes to <strong>WIPO 2024</strong>, <strong>Nagoya Protocol</strong>, and <strong>EMA/US FDA</strong> rules.
+      </p>
+      <a href="/ask/?q=Can+a+classical+churna+from+a+First+Schedule+text+be+patented%3F" class="btn-primary">
+        Test Live Demo Question &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "components/team_section.html" %}
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="/static/js/scroll.js"></script>
+{% endblock %}
