@@ -27,6 +27,29 @@ python manage.py runserver
 
 Open `http://127.0.0.1:8000/`.
 
+## Deploy (Render + Vercel)
+
+The Django app and its PostgreSQL database run on Render. Vercel is configured as a
+reverse proxy to the Render service, so database writes and sessions stay on the
+backend instead of an ephemeral serverless filesystem.
+
+1. Push this repository to GitHub and create a Render Blueprint from it. Render
+   reads `render.yaml`, creates the web service and PostgreSQL database, and seeds
+   the curated document corpus during the build.
+2. The Blueprint uses Render's free PostgreSQL plan, which expires after 30 days.
+   Upgrade the database plan in Render before then if the deployment must retain
+   data. The free web service may spin down while idle.
+3. If Render cannot claim the `ip-sakti` service name, update the Vercel rewrite
+   destination in `vercel/vercel.json` to the actual Render service URL.
+4. Create a Vercel project from the same GitHub repository and set its **Root
+   Directory** to `vercel`. Deploy it; the Vercel URL proxies all routes to Render.
+5. Set Render's `CSRF_TRUSTED_ORIGINS` environment variable to the exact HTTPS
+   Vercel deployment domain (and any custom domain), then redeploy the Render
+   service. The default value in `render.yaml` assumes `ip-sakti.vercel.app`.
+
+Render generates `SECRET_KEY`; do not commit production secrets or `.env` files.
+For local development, set `DEBUG=True` in `.env`.
+
 ## Tests & Docs
 - Run all 24 tests: `python -m pytest tests/`
 - Run benchmark suite: `python -m pytest tests/test_eval.py -s`
