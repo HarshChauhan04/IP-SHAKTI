@@ -7,7 +7,7 @@ databases:
 
 services:
   - type: web
-    name: ip-sakti
+    name: ip-shakti-harshchauhan04
     runtime: python
     plan: free
     region: oregon
@@ -26,6 +26,6 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: ip-sakti.onrender.com,localhost,127.0.0.1
+        value: ip-shakti-harshchauhan04.onrender.com,localhost,127.0.0.1
       - key: CSRF_TRUSTED_ORIGINS
-        value: https://ip-sakti.vercel.app
+        value: https://vercel-six-lemon-15.vercel.app

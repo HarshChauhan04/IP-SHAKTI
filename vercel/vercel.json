@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/:path*",
-      "destination": "https://ip-sakti.onrender.com/:path*"
+      "src": "/(.*)",
+      "dest": "https://ip-shakti-harshchauhan04.onrender.com/$1"
     }
   ]
 }
